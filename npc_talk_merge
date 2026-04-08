@@ -1,0 +1,21 @@
+import glob
+import random
+
+# 1. npc-talk 로 시작하는 모든 jsonl 파일 찾기
+file_list = glob.glob("npc-talk*.jsonl")
+all_data = []
+
+# 2. 각 파일의 내용을 읽어서 하나의 리스트에 모으기
+for file in file_list:
+    with open(file, 'r', encoding='utf-8') as f:
+        all_data.extend(f.readlines())
+
+print(f"합칠 파일 목록: {file_list}")
+
+# 3. 데이터 순서 섞기 (매우 중요! AI가 골고루 학습하도록 도움)
+random.shuffle(all_data)
+
+# 4. 'train_data_combined.jsonl' 이라는 하나의 파일로 저장하기
+output_filename = "train_data_combined.jsonl"
+with open(output_filename, 'w', encoding='utf-8') as f:
+    f.writelines(all_data)

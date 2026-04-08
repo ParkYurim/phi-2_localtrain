@@ -18,7 +18,7 @@ import glob
 
 # 1. 모델 및 토크나이저 설정
 model_id = "yanolja/EEVE-Korean-2.8B-v1.0"
-output_name = "phi-2_npc_talk"
+output_name = "phi-2_yanolja_model"
 
 # RTX 4060을 위한 4비트 양자화 설정
 bnb_config = BitsAndBytesConfig(
